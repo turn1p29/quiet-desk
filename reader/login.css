@@ -1,0 +1,146 @@
+html,
+body {
+  background: #fff !important;
+  color-scheme: light !important;
+  --color-neutral-background: #fff;
+  --color-secondary-background: #fff;
+  --color-input-background: #fff;
+  --color-primary-background: #0f6cbd;
+  --color-neutral-content: #242424;
+}
+body::before {
+  content: "Reddit";
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 8;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  height: 50px;
+  box-sizing: border-box;
+  background: #0f6cbd;
+  color: #fff;
+  padding: 0 24px;
+  font:
+    600 21px "Segoe UI",
+    sans-serif;
+}
+body > header,
+header:has(a[href="/"] svg),
+.login-background,
+[class*="bg-pattern"] {
+  display: none !important;
+}
+main,
+shreddit-app,
+shreddit-auth-flow,
+form {
+  background-color: #fff !important;
+  background-image: none !important;
+  color: #242424;
+}
+input,
+faceplate-text-input,
+faceplate-password-input {
+  color-scheme: light;
+  background: #fff !important;
+  color: #242424 !important;
+  --color-neutral-background-weak: #fff;
+  --color-input-background: #fff;
+}
+button[type="submit"]:not(:disabled),
+button.login {
+  background: #0f6cbd !important;
+  color: white !important;
+}
+header:has(svg [id^="snoo-"]),
+[style*="standalone-auth-bg"] {
+  visibility: hidden !important;
+}
+.h-screen-without-header-large,
+auth-flow-modal,
+faceplate-form {
+  background: #fff !important;
+  color: #242424 !important;
+  --color-neutral-background: #fff;
+  --color-neutral-content: #242424;
+}
+auth-flow-modal {
+  --color-neutral-background-elevated: #fff;
+  --color-neutral-background-strong: #fff;
+  --color-secondary: #404040;
+}
+faceplate-text-input {
+  --color-neutral-background-weak: #fff;
+  --color-neutral-background-medium: #fff;
+  --color-input-background-hover: #fff;
+  --color-secondary-background: #fff;
+  --color-neutral-content-weak: #515151;
+}
+faceplate-text-input::part(input),
+faceplate-text-input::part(container) {
+  background: #fff;
+  color: #242424;
+}
+button.login:disabled,
+button[type="submit"]:disabled {
+  background: #dfebf4 !important;
+  color: #607486 !important;
+}
+
+:root,
+html.theme-dark,
+body,
+shreddit-app,
+.theme-beta,
+auth-flow-modal,
+faceplate-text-input {
+  color-scheme: light !important;
+  --color-neutral-background: #fff !important;
+  --color-neutral-background-strong: #fff !important;
+  --color-neutral-background-medium: #fff !important;
+  --color-neutral-background-weak: #fff !important;
+  --color-neutral-content: #242424 !important;
+  --color-neutral-content-strong: #242424 !important;
+  --color-neutral-content-weak: #505050 !important;
+  --color-input-secondary: #fff !important;
+  --color-input-secondary-hover: #fff !important;
+  --color-input-bordered: #fff !important;
+  --color-input-bordered-hover: #fff !important;
+  --color-input-secondary-text: #242424 !important;
+  --color-primary-background: #0f6cbd !important;
+  --color-primary-background-hover: #115ea3 !important;
+}
+html,
+body,
+shreddit-app,
+.h-screen-without-header-large,
+[class*="dark:bg-global-black"],
+[style*="standalone-auth-bg"],
+div:has(> [style*="standalone-auth-bg"]) {
+  background: white !important;
+  background-image: none !important;
+  mask-image: none !important;
+}
+body {
+  min-height: 100vh;
+}
+dialog,
+auth-flow-modal::part(dialog) {
+  background: white !important;
+  color: #242424 !important;
+}
+dialog::backdrop {
+  background: transparent !important;
+}
+
+faceplate-text-input[name="username"],
+faceplate-text-input[name="password"] {
+  border: 1px solid #b6bfc8;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+faceplate-text-input:focus-within {
+  outline: 2px solid #0f6cbd;
+  outline-offset: 0;
+}

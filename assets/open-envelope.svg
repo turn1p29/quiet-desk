@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 244" role="img" aria-label="Open envelope">
+ <defs>
+  <linearGradient id="lining" x1=".45" y1="0" x2=".5" y2=".7"><stop stop-color="#b575fc"/><stop offset=".3" stop-color="#caa5ff"/><stop offset=".59" stop-color="#9375ef"/><stop offset=".79" stop-color="#167bec"/><stop offset="1" stop-color="#44c7f3"/></linearGradient>
+  <linearGradient id="paper" x2=".18" y2="1"><stop stop-color="#e9e9eb"/><stop offset=".4" stop-color="#e8e8e8"/><stop offset="1" stop-color="#d7eef1"/></linearGradient>
+  <linearGradient id="front" x2=".24" y2="1"><stop stop-color="#f8f8f8"/><stop offset=".82" stop-color="#e8e8e8"/><stop offset="1" stop-color="#c9c9cb"/></linearGradient>
+  <linearGradient id="fold" x1=".6" y1="0" x2=".65" y2="1"><stop stop-color="#fff"/><stop offset=".52" stop-color="#f0f0f0"/><stop offset=".87" stop-color="#e6e6e6"/><stop offset="1" stop-color="#c6c6c8"/></linearGradient>
+  <linearGradient id="seam"><stop stop-color="#bababd"/><stop offset=".055" stop-color="#f3f3f3"/><stop offset=".55" stop-color="#e9e9e9"/><stop offset="1" stop-color="#ddd"/></linearGradient>
+ </defs>
+ <path d="M10 113 108 16q12-12 24 0l98 97-109 84z" fill="url(#lining)"/>
+ <path d="m101 23 8-8q10-7 18 0l34 33-15 3z" fill="#a566f9" opacity=".48"/>
+ <rect x="43" y="43" width="154" height="166" rx="11" stroke="#d0d3d6" fill="url(#paper)"/>
+ <path d="M10 113 125 190l105-77v107q0 14-14 14H24q-14 0-14-14z" fill="url(#seam)"/>
+ <path d="M17 119 125 190l104-77v107q0 13-13 13H24q-7 0-7-13z" fill="url(#front)"/>
+ <path d="m26 232 203-119v107q0 13-14 13H26z" fill="url(#fold)"/>
+</svg>
