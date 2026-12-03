@@ -267,13 +267,14 @@
           title,
           permalink: notices ? url : path,
           author:
-            container.querySelector('a[href^="/user/"]')?.textContent.trim() ||
-            (notices ? "Reddit" : "[unknown]"),
+            container.querySelector('a[href*="/user/"],a[href*="/u/"]')?.textContent.trim() ||
+            (notices ? "Reddit" : path.match(/\/r\/\w+/i)?.[0].slice(1)),
           subreddit_name_prefixed: path.match(/r\/[^/]+/)?.[0],
         },
         "t3",
       );
       entry.stamp = container.querySelector("time")?.dateTime || "";
+      if (!notices) entry.native = anchor;
       if (notices) entry.notification = true;
       if (!entries.has(entry.id)) entries.set(entry.id, entry);
     }

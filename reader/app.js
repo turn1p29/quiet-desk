@@ -478,12 +478,13 @@
         },
         sub ? "r/" + sub + " ×" : "",
       );
-      const searchURL = (query) => {
+      const searchURL = (query, type = "") => {
         const url = new URL(
           sub && scoped.isConnected ? "/r/" + sub + "/search/" : "/search/",
           location.origin,
         );
         url.searchParams.set("q", query);
+        if (type) url.searchParams.set("type", type);
         if (sub && scoped.isConnected) url.searchParams.set("restrict_sr", "1");
         return url.href;
       };
@@ -495,7 +496,9 @@
         const menu = el(
           "div",
           { class: "search-pop pop" },
-          link("Search for “" + query + "”", searchURL(query), "search"),
+          link("Search posts for “" + query + "”", searchURL(query, "link"), "search"),
+          link("Search communities for “" + query + "”", searchURL(query, "communities"), "folder"),
+          link("Search comments for “" + query + "”", searchURL(query, "comments"), "chat"),
         );
         if (/^(?:r\/)?[\w]{2,21}$/.test(query)) {
           const name = query.replace(/^r\//i, "");
