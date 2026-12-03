@@ -103,11 +103,13 @@
           doc.getElementById(item.id) ||
           doc.querySelector('[thingid="' + CSS.escape(item.id) + '"]');
         const isComment = item.id.startsWith("t1_");
+        const account = await app.account();
+        if (!account.name && !reddit.signedIn()) throw Error("Sign in to Reddit to vote.");
         const belongsToItem = (node) => !isComment || node.closest("shreddit-comment") === native;
         const details =
           isComment &&
           [...(native?.querySelectorAll("details:not([open])") || [])].find(belongsToItem);
-        if (details) {
+        if (details && !account.name) {
           details.open = true;
           await sleep(160);
         }
@@ -117,9 +119,7 @@
           ) || []),
         ].find(belongsToItem);
         const nativeButton = findControl(row || native?.shadowRoot, selector);
-        const account = await app.account();
-        if (!account.name && !reddit.signedIn()) throw Error("Sign in to Reddit to vote.");
-        if (nativeButton && !nativeButton.disabled && (isComment || !account.name)) {
+        if (nativeButton && !nativeButton.disabled && !account.name) {
           nativeButton.click();
           let accepted = false;
           for (let i = 0; i < 20; i++) {

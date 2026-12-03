@@ -102,6 +102,15 @@ const wait = (locator) => locator.waitFor({ timeout: 5000 });
           ),
         });
       const pathname = url.pathname;
+      if (pathname === "/search/" && url.searchParams.get("type") === "link")
+        return r.fulfill({ contentType: "text/html", body:
+          '<main style="padding-top:200vh"><a data-testid="post-title" href="/r/fixture/comments/abc/test/">First result</a></main>' +
+          '<script>window.onscroll = () => document.querySelector("main").insertAdjacentHTML("beforeend",\'<a data-testid="post-title" href="/r/fixture/comments/def/test/">Next result</a>\')</script>' });
+      if (pathname === "/search.json")
+        return r.fulfill({ status: 403, body: "Denied" });
+      if (pathname === "/search/" && url.searchParams.get("type") === "comments")
+        return r.fulfill({ contentType: "text/html", body:
+          '<main><article><a href="' + postPath + 'mod/">A matching comment</a></article></main>' });
       if (
         pathname === "/notifications/" &&
         r.request().resourceType() === "document"
@@ -268,6 +277,13 @@ const wait = (locator) => locator.waitFor({ timeout: 5000 });
     const worker =
       ctx.serviceWorkers()[0] || (await ctx.waitForEvent("serviceworker"));
     const extOrigin = "chrome-extension://" + new URL(worker.url()).host;
+    await p.goto(origin + "/search/?q=fixture&type=link");
+    await p.getByRole("button", { name: "Load more posts" }).click();
+    await wait(p.locator("#quiet-desk .row").getByText("Next result"));
+    await p.goto(origin + "/search/?q=fixture&type=communities");
+    await wait(p.locator("#quiet-desk .row").getByText("r/fixture").first());
+    await p.goto(origin + "/search/?q=fixture&type=comments");
+    await wait(p.locator("#quiet-desk .row").getByText("A matching comment").first());
     await p.goto(origin + "/user/sample/");
     await wait(p.locator("#quiet-desk .list-heading").getByText("u/sample"));
     await p.goto(origin + "/user/sample/saved/");

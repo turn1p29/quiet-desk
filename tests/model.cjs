@@ -88,7 +88,7 @@ test("discussion replies and deferred children retain their parent", () => {
 test("manifest contains only Reddit matches and every entry point exists", () => {
   const m = JSON.parse(fs.readFileSync(path.join(root, "manifest.json"), "utf8"));
   assert.deepEqual(m.permissions, ["storage"]);
-  assert.equal(m.version, "0.1.0");
+  assert.equal(m.version, "0.1.1");
   const files = [
     ...Object.values(m.icons),
     m.options_ui.page,

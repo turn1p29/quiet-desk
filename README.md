@@ -1,6 +1,6 @@
 # Quiet Desk
 
-Quiet Desk 0.1.0 is a Chrome extension that displays Reddit as a three-pane inbox. The folder containing this README is the unpacked extension. It runs directly from the JavaScript, CSS, HTML, and assets in this directory.
+Quiet Desk 0.1.1 is a Chrome extension that displays Reddit as a three-pane inbox. The folder containing this README is the unpacked extension. It runs directly from the JavaScript, CSS, HTML, and assets in this directory.
 
 ## Install
 
@@ -17,6 +17,14 @@ Chrome assigns this unpacked folder its own extension identity. It starts with f
 - Use **View** for folders, compact rows, dates, images, and GIFs. Images and GIFs start hidden. Hover over a date to see its full timestamp.
 - Use the extension toolbar button for the settings popup. **Open full settings** includes the same preferences. You can change the reader name, tab title and icon, and keyboard shortcuts.
 - **Show original site** reveals Reddit in the same tab. **Resume inbox view** restores the reader. Sign-in takes place on Reddit. Voting, subscriptions, and replies use the current Reddit session.
+
+## Privacy and your Reddit session
+
+Quiet Desk presents Reddit content in an inbox-style interface. Sign-in takes place on Reddit's own page, and the extension does not collect or store your password. Reddit keeps your session in your browser.
+
+The extension reads Reddit page and account information to display your feed and sends actions such as votes, replies, and subscriptions directly to Reddit using your existing session. For sign-out, it reads Reddit's CSRF token and sends it to Reddit. It does not send this information to a Quiet Desk server.
+
+Quiet Desk stores display preferences, recent communities, and read indicators locally in your browser. Images, GIFs, videos, and links can load from their respective hosts when displayed or opened.
 
 ## Source
 

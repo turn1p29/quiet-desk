@@ -16,6 +16,7 @@
     const community = sub && !popular ? sub : "";
     const about = !!community && /\/about\/?$/.test(path);
     const search = /(^|\/)search\/?$/.test(path);
+    const searchType = search && new URL(location.href).searchParams.get("type");
     const thread = /\/comments\/[\w]+/.test(path);
     const home = !sub && /^\/(?:(?:hot|new|top|best|rising)\/?)?$/.test(path);
     const nativeFeedTab = (type) => document.getElementById("feed-tab-" + type);
@@ -53,6 +54,29 @@
     const notifications = /^\/notifications\/?$/.test(path);
     let authoritative = false;
     function nativeItems() {
+      if (searchType === "sr" || searchType === "communities" || searchType === "comment" || searchType === "comments") {
+        const communities = ["sr", "communities"].includes(searchType);
+        const results = new Map();
+        for (const a of document.querySelectorAll("main a[href]")) {
+          const url = new URL(a.href, location.href);
+          if (url.origin !== location.origin) continue;
+          const match = communities
+            ? url.pathname.match(/^\/r\/(\w+)\/?$/i)
+            : url.pathname.match(/\/comments\/\w+\/[^/]+\/([a-z0-9]+)\/?$/i);
+          if (!match || results.has(match[1])) continue;
+          const card = a.closest('article,li,[data-testid*="unit"]') || a.parentElement;
+          const text = card.innerText.trim() || a.textContent.trim();
+          const entry = reddit.fromJSON({
+            id: match[1], title: communities ? "r/" + match[1] : text.split("\n").filter(Boolean).at(-1),
+            author: communities ? "r/" + match[1] : card.querySelector('a[href*="/user/"],a[href*="/u/"]')?.textContent.trim(),
+            permalink: url.pathname, body: text,
+          }, communities ? "t5" : "t1");
+          entry.searchDestination = true;
+          entry.native = a;
+          results.set(match[1], entry);
+        }
+        return [...results.values()];
+      }
       if (notifications) return reddit.posts(document).filter((n) => n.notification);
       if (location.pathname !== path) return [];
       if (title === "Saved")
@@ -81,6 +105,10 @@
       return Desk.save({ ["read." + id]: value });
     }
     function select(item, mark = true) {
+      if (item.communityResult || item.searchDestination) {
+        location.assign(item.url);
+        return;
+      }
       if (mark) read(item.id, true);
       if (item.notification) {
         location.assign(item.url);
@@ -463,6 +491,7 @@
       if (changed.length) {
         if (nativeFeed) items = dom;
         else merge(changed);
+        if (search && !after) nativePaging = true;
         notice = "";
         drawRows();
         app.folders();
@@ -490,7 +519,8 @@
         if (!reset && nativePaging && !after) {
           const previous = items.length;
           const last = items.findLast((n) => n.native?.isConnected);
-          last?.native.scrollIntoView({ block: "start", behavior: "instant" });
+          const nextPage = search && document.querySelector('main faceplate-partial[src*="cursor"],main [data-testid="feed-pagination"]');
+          (nextPage || last?.native)?.scrollIntoView({ block: "start", behavior: "instant" });
           for (let i = 0; i < 16 && previous === items.length; i++) {
             await new Promise((r) => setTimeout(r, 180));
             if (disposed || token !== revision) return;
@@ -501,6 +531,11 @@
         }
         if ((thread && items.length) || nativeFeed) return;
         let feed = location.href;
+        if (searchType === "sr" || searchType === "communities") {
+          const url = new URL("/subreddits/search/", location.origin);
+          url.searchParams.set("q", new URL(location.href).searchParams.get("q") || "");
+          feed = url.href;
+        }
         if (following) {
           if (nativeFeedTab("following")) return;
           const subs = await reddit.json("/subreddits/mine/subscriber.json?limit=100");
@@ -512,6 +547,11 @@
           feed = "/r/" + names.join("+") + "/hot/";
         }
         if (notifications) return;
+        if (searchType === "comments" || searchType === "comment") {
+          items = nativeItems();
+          nativePaging = items.length > 0;
+          return;
+        }
         const payload = await reddit.json(
           reddit.listingURL(feed, { limit: "50", after: reset ? "" : after }),
         );
@@ -520,9 +560,16 @@
         if (!Array.isArray(listing?.data?.children)) throw Error("Reddit did not return a feed.");
         const incoming = reddit
           .list(listing)
-          .filter((t) => ["t3", "t1", "t4"].includes(t.kind))
+          .filter((t) => ["t3", "t1", "t4", "t5"].includes(t.kind))
           .map((t) => {
             const item = reddit.fromJSON(t.data, t.kind);
+            if (t.kind === "t5") {
+              item.communityResult = true;
+              item.author = "r/" + t.data.display_name;
+              item.title = t.data.title || item.author;
+              item.text = t.data.public_description || "";
+              item.url = new URL("/r/" + t.data.display_name + "/", location.origin).href;
+            }
             if (!item.title) item.title = item.text.split("\n")[0];
             if (!item.url && t.kind === "t4")
               item.url = location.origin + "/message/messages/" + t.data.id;
@@ -561,7 +608,7 @@
             nativePaging =
               !thread &&
               items.some((n) => n.native) &&
-              (items.length >= 10 ||
+              (search || items.length >= 10 ||
                 !!document.querySelector(
                   'faceplate-partial[src*="cursor"],[data-testid="feed-pagination"]',
                 ));
