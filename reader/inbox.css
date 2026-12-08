@@ -1235,7 +1235,7 @@ small,
   background: #115ea3;
   color: white;
 }
-.reply-card .rich-text {
+.prose.rich-text {
   white-space: normal;
 }
 .reply-card .prose {
